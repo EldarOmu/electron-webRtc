@@ -1,0 +1,66 @@
+{
+  "name": "eldar-video-interview",
+  "productName": "Eldar Video Interview",
+  "version": "1.0.0",
+  "description": "Видеособеседования 1 на 1 через WebRTC. Приложение для Windows.",
+  "author": {
+    "name": "Eldar Omurzakov"
+  },
+  "private": true,
+  "type": "module",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc && vite build",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "start": "npm run build && npm run build:electron && electron .",
+    "dist": "npm run build && npm run build:electron && electron-builder --win nsis --x64 --publish never",
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.2.0",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "typescript": "~5.9.3",
+    "vite": "^8.3.4"
+  },
+  "build": {
+    "appId": "com.eldaromurzakov.videointerview",
+    "copyright": "Copyright © 2026 Eldar Omurzakov",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "language": "1049",
+      "artifactName": "EldarVideoInterview-Setup-${version}.${ext}"
+    }
+  }
+}
